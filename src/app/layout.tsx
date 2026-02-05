@@ -1,6 +1,7 @@
 // Import the base CSS styles for the radix-ui components.
 import "@radix-ui/themes/styles.css";
-
+import "@workos-inc/widgets/styles.css";
+import { WorkOsWidgets } from "@workos-inc/widgets";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Theme, Card, Container, Flex, Button, Box } from "@radix-ui/themes";
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body style={{ padding: 0, margin: 0 }}>
+        <WorkOsWidgets>
         <Theme
           accentColor="iris"
           panelBackground="solid"
@@ -38,15 +40,19 @@ export default function RootLayout({
                     <Flex direction="column" height="100%">
                       <Flex asChild justify="between">
                         <header>
-                          <Flex gap="4">
-                            <Button asChild variant="soft">
-                              <NextLink href="/">Home</NextLink>
-                            </Button>
+                        <Flex gap="4">
+  <Button asChild variant="soft">
+    <NextLink href="/">Home</NextLink>
+  </Button>
 
-                            <Button asChild variant="soft">
-                              <NextLink href="/account">Account</NextLink>
-                            </Button>
-                          </Flex>
+  <Button asChild variant="soft">
+    <NextLink href="/account">Account</NextLink>
+  </Button>
+
+  <Button asChild variant="soft">
+    <NextLink href="/users">Users</NextLink>
+  </Button>
+</Flex>
 
                           <SignInButton />
                         </header>
@@ -63,6 +69,7 @@ export default function RootLayout({
             </Container>
           </AuthKitProvider>
         </Theme>
+        </WorkOsWidgets>
       </body>
     </html>
   );
